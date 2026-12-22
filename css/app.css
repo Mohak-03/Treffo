@@ -1,0 +1,240 @@
+/* Phone preview, plus the .two two-column layout that Privacy also uses */
+
+#app {
+  padding: clamp(80px, 11vw, 150px) 0;
+}
+.two {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: clamp(36px, 6vw, 90px);
+  align-items: center;
+}
+.two h2 {
+  font-size: clamp(38px, 5.1vw, 88px);
+}
+.tabs {
+  margin-top: 44px;
+  border-top: 2px solid var(--ink);
+}
+.tabs button {
+  display: block;
+  width: 100%;
+  text-align: left;
+  background: none;
+  border: 0;
+  border-bottom: 2px solid var(--ink);
+  padding: 20px 0;
+  color: var(--mute);
+}
+.tabs button strong {
+  display: block;
+  font-size: 25px;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+}
+.tabs button span {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.35s;
+}
+.tabs button span i {
+  font-style: normal;
+  overflow: hidden;
+  max-width: 48ch;
+}
+.tabs [aria-selected="true"] {
+  color: var(--ink);
+}
+.tabs [aria-selected="true"] span {
+  grid-template-rows: 1fr;
+}
+.tabs [aria-selected="true"] i {
+  padding-top: 8px;
+}
+.ph {
+  width: min(100%, 350px);
+  margin: auto;
+  aspect-ratio: 350/730;
+  background: #0b0c0f;
+  border-radius: 56px;
+  padding: 11px;
+  box-shadow: 0 40px 80px -20px rgba(16, 18, 22, 0.45);
+}
+.scr {
+  position: relative;
+  height: 100%;
+  border-radius: 46px;
+  overflow: hidden;
+  background: #dfe7da;
+  font-size: 15px;
+  line-height: 1.3;
+}
+.scr > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.isl {
+  position: absolute;
+  top: 11px;
+  left: 50%;
+  width: 92px;
+  height: 27px;
+  margin-left: -46px;
+  border-radius: 20px;
+  background: #000;
+  z-index: 3;
+}
+.sheet {
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  bottom: 8px;
+  background: #f7f7fa;
+  border-radius: 34px 34px 38px 38px;
+  padding: 24px 16px 18px;
+  box-shadow: 0 -4px 30px rgba(0, 0, 0, 0.18);
+  transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+  transform: translateY(115%);
+  visibility: hidden;
+}
+.sheet.on {
+  transform: none;
+  visibility: visible;
+}
+.sheet::before {
+  content: "";
+  position: absolute;
+  top: 9px;
+  left: 50%;
+  width: 36px;
+  height: 5px;
+  margin-left: -18px;
+  border-radius: 9px;
+  background: #c5c6cc;
+}
+.top {
+  display: flex;
+  gap: 11px;
+  align-items: center;
+}
+.top b {
+  font-size: 20px;
+  display: block;
+}
+.top small,
+.li small {
+  color: #60636b;
+  font-size: 13px;
+}
+.top .av,
+.li .av {
+  outline-width: 2.5px;
+  border-width: 2px;
+  width: 40px;
+  height: 40px;
+}
+.gr {
+  display: grid;
+  grid-template-columns: 1fr 1.25fr 1fr;
+  gap: 7px;
+  margin: 14px 0;
+}
+.gr div {
+  background: #fff;
+  border-radius: 16px;
+  padding: 11px 10px;
+}
+.gr b {
+  display: block;
+  font-size: 16px;
+  white-space: nowrap;
+}
+.gr small {
+  color: #60636b;
+  font-size: 13px;
+}
+.act {
+  background: #0071e3;
+  color: #fff;
+  border-radius: 99px;
+  text-align: center;
+  padding: 13px;
+  font-weight: 700;
+}
+.row {
+  display: flex;
+  gap: 8px;
+  margin-top: 14px;
+}
+.row div {
+  flex: 1;
+  background: #e6e7ec;
+  border-radius: 99px;
+  text-align: center;
+  padding: 12px 4px;
+  font-weight: 600;
+  font-size: 14px;
+  white-space: nowrap;
+}
+.row .q {
+  flex: 1.5;
+}
+.row .end {
+  background: #e0241a;
+  color: #fff;
+}
+.row .q {
+  background: #0071e3;
+  color: #fff;
+}
+.li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 0;
+}
+.li + .li {
+  border-top: 1px solid #e2e3e8;
+}
+.li div {
+  flex: 1;
+}
+.li .av {
+  width: 34px;
+  height: 34px;
+  font-size: 14px;
+}
+.off.av {
+  outline-color: #9a9ca3;
+}
+.why {
+  display: flex;
+  gap: 5px;
+  margin-top: 14px;
+  justify-content: space-between;
+}
+.why span {
+  background: #fff;
+  border-radius: 99px;
+  padding: 9px 0;
+  flex: 1 1 auto;
+  text-align: center;
+  font-weight: 600;
+  font-size: 13px;
+}
+.why .hit {
+  background: #ff9500;
+  color: #241400;
+}
+.note {
+  font-size: 14px;
+  color: var(--mute);
+  margin-top: 22px;
+}
+@media (max-width: 900px) {
+  .two {
+    grid-template-columns: 1fr;
+  }
+}

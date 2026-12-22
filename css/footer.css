@@ -1,0 +1,50 @@
+/* Footer and account deletion */
+
+footer {
+  background: #17191e;
+  color: #fff;
+  padding: 60px 0 50px;
+}
+footer .big {
+  font-size: clamp(60px, 17vw, 250px);
+  line-height: 0.8;
+  margin-top: 56px;
+}
+footer nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 30px;
+}
+footer nav a {
+  padding: 10px 0;
+  font-weight: 600;
+}
+details {
+  border-top: 2px solid #fff;
+  margin-top: 34px;
+  padding-top: 6px;
+}
+summary {
+  cursor: pointer;
+  font-size: 22px;
+  font-weight: 700;
+  padding: 14px 0;
+}
+details ol {
+  padding-left: 22px;
+  max-width: 62ch;
+}
+details li,
+details p {
+  margin: 8px 0;
+  max-width: 62ch;
+}
+.todo {
+  background: #ffc400;
+  color: #1d1500;
+  border-radius: 6px;
+  padding: 1px 8px;
+  font-weight: 600;
+  display: inline-block;
+  white-space: nowrap;
+}

@@ -1,0 +1,101 @@
+/* "Pick your lane": the four coloured lanes */
+
+#who {
+  background: #17191e;
+  color: #fff;
+  padding: clamp(80px, 11vw, 150px) 0 0;
+  overflow: hidden;
+}
+#who h2 {
+  max-width: 11ch;
+}
+.lanes {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-top: clamp(40px, 6vw, 80px);
+}
+.lane {
+  position: relative;
+  padding: 34px clamp(18px, 2vw, 32px) 0;
+  height: clamp(560px, 52vw, 700px);
+  overflow: hidden;
+}
+.lane + .lane::before {
+  content: "";
+  position: absolute;
+  left: -3px;
+  top: 0;
+  bottom: 0;
+  width: 6px;
+  background: repeating-linear-gradient(#fff 0 46px, transparent 46px 96px);
+  z-index: 2;
+}
+.lane .big {
+  font-size: clamp(28px, 2.9vw, 44px);
+}
+.lane p {
+  margin-top: 14px;
+  font-weight: 500;
+}
+.lane img {
+  position: absolute;
+  left: 50%;
+  bottom: -20px;
+  width: auto;
+  height: 52%;
+  transform: translate(-50%, 18%);
+  transition: transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+  filter: drop-shadow(14px 16px 0 rgba(0, 0, 0, 0.2));
+}
+.lane:hover img {
+  transform: translate(-50%, -4%);
+}
+.l1 {
+  background: #ff3b30;
+  color: #1c0200;
+}
+.l2 {
+  background: #ffc400;
+  color: #1d1500;
+}
+.l3 {
+  background: #0a5fe0;
+}
+.l4 {
+  background: #ff5c93;
+  color: #26000d;
+}
+@media (max-width: 900px) {
+  .lanes {
+    grid-template-columns: 1fr;
+  }
+  .lane {
+    height: auto;
+    min-height: 212px;
+    padding: 28px 44% 28px 20px;
+  }
+  .lane + .lane::before {
+    left: 0;
+    right: 0;
+    top: -3px;
+    bottom: auto;
+    width: auto;
+    height: 6px;
+    background: repeating-linear-gradient(90deg, #fff 0 46px, transparent 46px 96px);
+  }
+  .lane img,
+  .lane:hover img {
+    left: auto;
+    right: 4px;
+    bottom: auto;
+    top: 50%;
+    height: min(44vw, 240px);
+    transform: translateY(-50%) rotate(90deg);
+  }
+  .lane img.sm {
+    right: 34px;
+  }
+  .lane .big {
+    font-size: 31px;
+  }
+}

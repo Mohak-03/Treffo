@@ -1,0 +1,68 @@
+/* Download section and the road strip */
+
+#get {
+  position: relative;
+  background: var(--paper);
+  padding: clamp(80px, 11vw, 150px) 0 0;
+  overflow: hidden;
+}
+#get h2 {
+  font-size: clamp(46px, 10.5vw, 160px);
+}
+#get .g {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px 60px;
+  align-items: end;
+  justify-content: space-between;
+  margin-top: 32px;
+}
+#get .g p {
+  font-size: 20px;
+  max-width: 38ch;
+}
+.st {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.st div {
+  min-width: 172px;
+  background: var(--ink);
+  color: #fff;
+  border-radius: 18px;
+  padding: 13px 24px;
+  line-height: 1.2;
+}
+.st small {
+  display: block;
+  font-size: 14px;
+  color: #c3c7cf;
+}
+.st b {
+  font-size: 20px;
+}
+.strip {
+  position: relative;
+  height: clamp(130px, 17vw, 230px);
+  margin-top: clamp(50px, 7vw, 90px);
+  background: #17191e;
+}
+.strip::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 6px;
+  margin-top: -3px;
+  background: repeating-linear-gradient(90deg, #fff 0 60px, transparent 60px 120px);
+}
+.strip img {
+  position: absolute;
+  width: auto;
+  height: var(--h);
+  left: var(--l);
+  top: var(--t);
+  transform: translate(-50%, -50%) rotate(90deg);
+}

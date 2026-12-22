@@ -1,0 +1,57 @@
+/* Top bar */
+
+.nav {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 26px;
+  padding: 16px clamp(20px, 4vw, 48px);
+  transition:
+    color 0.3s,
+    transform 0.35s;
+  pointer-events: none;
+}
+.nav.up {
+  transform: translateY(-110%);
+}
+.nav > * {
+  pointer-events: auto;
+}
+.nav b {
+  font:
+    850 23px/1 Anybody,
+    "Archivo Black",
+    sans-serif;
+  font-stretch: 112%;
+  letter-spacing: -0.03em;
+  margin-right: auto;
+}
+.nav a {
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 15px;
+  padding: 10px 0;
+}
+.nav .get {
+  background: var(--blue);
+  color: #fff;
+  padding: 11px 18px;
+  border-radius: 99px;
+  transition:
+    background 0.3s,
+    color 0.3s;
+}
+.nav.on {
+  color: #fff;
+}
+.nav.on .get {
+  background: #fff;
+  color: var(--ink);
+}
+@media (max-width: 1260px) {
+  .nav a:not(.get) {
+    display: none;
+  }
+}
