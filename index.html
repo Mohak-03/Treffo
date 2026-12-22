@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Treffo website</title>
+<meta name="claude:search" content="Marketing website for Treffo, a live location app for road trips, bike rides, group travel and families. Scrolling pulls the camera back from a convoy on a black road to a whole coastline seen from above, passes through clouds, then follows a van home from the side. Also has an interactive phone preview, privacy switches and an account deletion section.">
+<link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,400..900&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--paper:#eceeef;--ink:#101216;--mute:#565b64;--blue:#0a5fe0;--red:#ff3b30;--sun:#ffc400;--pink:#ff2d6b;--live:#30d158;--sea:#0b3fc4}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.5 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ul,ol{margin:0;padding:0}
+h1,h2,.big{font-family:Anybody,"Archivo Black",Impact,sans-serif;font-weight:850;font-stretch:104%;text-transform:uppercase;line-height:.93;letter-spacing:-.025em;text-wrap:balance}
+p,small,li{text-wrap:pretty}
+h2{font-size:clamp(38px,6.6vw,92px)}
+h3{font-size:21px;line-height:1.2;font-weight:700;letter-spacing:-.01em}
+a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.wrap{max-width:1560px;margin:auto;padding-inline:clamp(20px,4vw,48px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.nav{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;gap:26px;padding:16px clamp(20px,4vw,48px);transition:color .3s,transform .35s;pointer-events:none}.nav.up{transform:translateY(-110%)}
+.nav>*{pointer-events:auto}
+.nav b{font:850 23px/1 Anybody,"Archivo Black",sans-serif;font-stretch:112%;letter-spacing:-.03em;margin-right:auto}
+.nav a{text-decoration:none;font-weight:600;font-size:15px;padding:10px 0}
+.nav .get{background:var(--blue);color:#fff;padding:11px 18px;border-radius:99px;transition:background .3s,color .3s}
+.nav.on{color:#fff}.nav.on .get{background:#fff;color:var(--ink)}
+@media(max-width:1260px){.nav a:not(.get){display:none}}
+</style>
+<header class="nav" id="nav"><b>Treffo</b><a href="#who">Who it’s for</a><a href="#app">The app</a><a href="#privacy">Privacy</a><a class="get" href="#get">Get the app</a></header>
+
+<style>
+#drive{height:950vh;position:relative}
+#drive .pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--paper)}
+#map{position:absolute;inset:0;width:100%;height:100%;display:block}
+.sc{position:absolute;opacity:0;visibility:hidden;will-change:opacity,transform}
+.hero{opacity:1;visibility:visible;inset:0}
+.hero h1{position:absolute;left:clamp(20px,4vw,48px);top:clamp(92px,15vh,150px);font-size:clamp(38px,6.6vw,104px);width:min(46vw,680px)}
+.hero .say{position:absolute;right:clamp(20px,4vw,48px);bottom:clamp(40px,9vh,90px);width:min(24vw,330px)}
+.hero p{font-size:clamp(17px,1.35vw,20px);line-height:1.42}
+.btn{display:inline-block;margin-top:20px;background:var(--blue);color:#fff;text-decoration:none;font-weight:700;padding:14px 22px;border-radius:99px;border:0}
+.light{color:#fff;text-shadow:0 2px 26px rgba(0,14,40,.65),0 1px 3px rgba(0,14,40,.45)}
+#drive .sc p{text-wrap:balance}#drive h2{font-size:clamp(38px,5.5vw,92px)}
+.s1{left:clamp(20px,4vw,48px);bottom:clamp(48px,10vh,100px);width:min(40vw,640px)}
+.s1 p,.s3 p{font-size:19px;font-weight:500;margin-top:16px;max-width:34ch}
+.f{width:min(27vw,340px)}.f p{font-weight:500;margin-top:8px}.f h3{font-size:25px}
+.f1{left:clamp(20px,7vw,110px);top:19%}.f2{right:clamp(20px,4vw,48px);top:19%}
+.f3{left:clamp(20px,7vw,110px);bottom:15%}.f4{right:clamp(20px,4vw,48px);bottom:15%}
+.s3{left:clamp(20px,4vw,48px);top:18%;width:min(34vw,600px)}
+@media(max-width:760px){
+ .hero h1{width:62vw;font-size:clamp(28px,8.7vw,44px);top:100px}
+ .hero .say{left:20px;right:auto;bottom:34px;width:52vw}
+ .hero p{font-size:16px}
+ .s1{right:20px;width:auto}.s3{right:20px;width:auto;top:92px}
+ #drive h2{font-size:clamp(36px,11vw,50px)}
+ .f{left:14px!important;right:14px!important;top:auto!important;bottom:22px!important;width:auto;background:#fff;color:var(--ink);text-shadow:none;border-radius:26px;padding:28px 22px 22px;box-shadow:0 18px 50px rgba(0,10,40,.35)}
+ .f::before{content:"";position:absolute;top:10px;left:50%;width:38px;height:5px;margin-left:-19px;border-radius:9px;background:#c9ccd2}
+ .f h3{font-size:22px}
+}
+</style>
+<section id="drive" aria-label="A group on the road">
+ <div class="pin">
+  <canvas id="map" aria-hidden="true"></canvas>
+  <div class="sc hero" data-a="-1" data-b=".1"><h1>Nobody gets left behind</h1><div class="say"><p>Treffo puts everyone you’re travelling with on one live map, from the first bike to the last car.</p><a class="btn" href="#get">Get the app</a></div></div>
+  <div class="sc s1 light" data-a=".2" data-b=".33"><h2>Five friends, one road</h2><p>Name the trip, pick the place and invite your people. Start it when you’re ready to leave.</p></div>
+  <div class="sc f f1 light" data-a=".4" data-b=".7" data-ma=".4" data-mb=".475"><h3>Live while you move</h3><p>On a trip, positions update about every five seconds. You see where people are now, not where they were.</p></div>
+  <div class="sc f f2 light" data-a=".43" data-b=".7" data-ma=".475" data-mb=".55"><h3>Stops for everyone</h3><p>The organiser adds a stop on the way, and it goes onto everyone’s route.</p></div>
+  <div class="sc f f3 light" data-a=".46" data-b=".7" data-ma=".55" data-mb=".625"><h3>Speed and battery</h3><p>Tap a friend to see how fast they’re going and how much charge their phone has left.</p></div>
+  <div class="sc f f4 light" data-a=".49" data-b=".7" data-ma=".625" data-mb=".7"><h3>A new leg, <span style="white-space:nowrap">mid-trip</span></h3><p>Plans change. Pick the next destination without ending the trip or inviting everyone again.</p></div>
+  <div class="sc s3 light" data-a=".73" data-b=".86"><h2>Dev stopped for fuel</h2><p>He tapped Quick stop, so the group already knows why he’s back there. Nobody has to call.</p></div>
+ </div>
+</section>
+
+<style>
+#home{height:330vh;position:relative}
+#home .pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+#home h2{position:absolute;left:clamp(20px,4vw,48px);top:clamp(88px,13vh,130px);width:min(62vw,1100px);font-size:clamp(44px,6.4vw,116px)}
+#home .t{position:absolute;right:clamp(20px,4vw,48px);top:clamp(96px,14vh,140px);width:min(27vw,340px)}
+#home .t small{display:block;margin-top:12px;font-size:14px;color:var(--mute)}
+#side{position:absolute;left:0;bottom:0;width:100%;height:62%;display:block}
+.chip{position:absolute;left:0;top:0;display:flex;align-items:center;gap:10px;background:#fff;border-radius:99px;padding:7px 18px 7px 7px;box-shadow:0 10px 34px rgba(16,18,22,.16);white-space:nowrap;font-size:15px;line-height:1.2}
+.chip b{display:block}.chip span{color:var(--mute);font-variant-numeric:tabular-nums}
+.av{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700;border:3px solid #fff;outline:3px solid var(--live);margin:3px}
+@media(max-width:760px){#home .t{left:20px;right:20px;width:auto;top:calc(100px + 27vw)}#side{height:50%}}
+</style>
+<section id="home" aria-label="For families">
+ <div class="pin">
+  <h2 id="hh">Almost home</h2>
+  <div class="t"><p>See the people you love make it back. Ask to be told when someone arrives at a place or leaves it. They see your request first, and nothing starts until they allow it.</p><small>Arrival alerts work while the app is open.</small></div>
+  <svg id="side" aria-hidden="true"></svg>
+  <div class="chip" id="chip"><i class="av" style="background:#0a5fe0;font-style:normal">P</i><div><b>Papa</b><span id="chipt">4.2 km away</span></div></div>
+ </div>
+</section>
+
+<style>
+#who{background:#17191e;color:#fff;padding:clamp(80px,11vw,150px) 0 0;overflow:hidden}
+#who h2{max-width:11ch}
+.lanes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:clamp(40px,6vw,80px)}
+.lane{position:relative;padding:34px clamp(18px,2vw,32px) 0;height:clamp(560px,52vw,700px);overflow:hidden}
+.lane+.lane::before{content:"";position:absolute;left:-3px;top:0;bottom:0;width:6px;background:repeating-linear-gradient(#fff 0 46px,transparent 46px 96px);z-index:2}
+.lane .big{font-size:clamp(28px,2.9vw,44px)}
+.lane p{margin-top:14px;font-weight:500}
+.lane img{position:absolute;left:50%;bottom:-20px;width:auto;height:52%;transform:translate(-50%,18%);transition:transform .7s cubic-bezier(.2,.8,.2,1);filter:drop-shadow(14px 16px 0 rgba(0,0,0,.2))}
+.lane:hover img{transform:translate(-50%,-4%)}
+.l1{background:#ff3b30;color:#1c0200}.l2{background:#ffc400;color:#1d1500}.l3{background:#0a5fe0}.l4{background:#ff5c93;color:#26000d}
+@media(max-width:900px){.lanes{grid-template-columns:1fr}.lane{height:auto;min-height:212px;padding:28px 44% 28px 20px}
+ .lane+.lane::before{left:0;right:0;top:-3px;bottom:auto;width:auto;height:6px;background:repeating-linear-gradient(90deg,#fff 0 46px,transparent 46px 96px)}
+ .lane img,.lane:hover img{left:auto;right:4px;bottom:auto;top:50%;height:min(44vw,240px);transform:translateY(-50%) rotate(90deg)}
+ .lane img.sm{right:34px}
+ .lane .big{font-size:31px}}
+</style>
+<section id="who">
+ <div class="wrap"><h2>Pick your lane</h2></div>
+ <div class="lanes">
+  <div class="lane l1"><div class="big">Road trips</div><p>Three cars, one plan. See who’s ahead and who took the wrong exit.</p><img data-v="car" alt=""></div>
+  <div class="lane l2"><div class="big">Bike rides</div><p>Keep the pack together without stopping to count helmets.</p><img data-v="bike" class="sm" alt=""></div>
+  <div class="lane l3"><div class="big">Travel</div><p>Split up in a new city, then find each other again without “where are you?”</p><img data-v="rick" alt=""></div>
+  <div class="lane l4"><div class="big">Family</div><p>Know your parents got there and the kids are on their way back.</p><img data-v="van" alt=""></div>
+ </div>
+</section>
+
+<style>
+#app{padding:clamp(80px,11vw,150px) 0}
+.two{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(36px,6vw,90px);align-items:center}
+.two h2{font-size:clamp(38px,5.1vw,88px)}
+.tabs{margin-top:44px;border-top:2px solid var(--ink)}
+.tabs button{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:2px solid var(--ink);padding:20px 0;color:var(--mute)}
+.tabs button strong{display:block;font-size:25px;line-height:1.2;letter-spacing:-.015em}
+.tabs button span{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s}
+.tabs button span i{font-style:normal;overflow:hidden;max-width:48ch}
+.tabs [aria-selected=true]{color:var(--ink)}.tabs [aria-selected=true] span{grid-template-rows:1fr}
+.tabs [aria-selected=true] i{padding-top:8px}
+.ph{width:min(100%,350px);margin:auto;aspect-ratio:350/730;background:#0b0c0f;border-radius:56px;padding:11px;box-shadow:0 40px 80px -20px rgba(16,18,22,.45)}
+.scr{position:relative;height:100%;border-radius:46px;overflow:hidden;background:#dfe7da;font-size:15px;line-height:1.3}
+.scr>svg{position:absolute;inset:0;width:100%;height:100%}
+.isl{position:absolute;top:11px;left:50%;width:92px;height:27px;margin-left:-46px;border-radius:20px;background:#000;z-index:3}
+.sheet{position:absolute;left:8px;right:8px;bottom:8px;background:#f7f7fa;border-radius:34px 34px 38px 38px;padding:24px 16px 18px;box-shadow:0 -4px 30px rgba(0,0,0,.18);transition:transform .45s cubic-bezier(.2,.8,.2,1);transform:translateY(115%);visibility:hidden}
+.sheet.on{transform:none;visibility:visible}
+.sheet::before{content:"";position:absolute;top:9px;left:50%;width:36px;height:5px;margin-left:-18px;border-radius:9px;background:#c5c6cc}
+.top{display:flex;gap:11px;align-items:center}.top b{font-size:20px;display:block}.top small,.li small{color:#60636b;font-size:13px}
+.top .av,.li .av{outline-width:2.5px;border-width:2px;width:40px;height:40px}
+.gr{display:grid;grid-template-columns:1fr 1.25fr 1fr;gap:7px;margin:14px 0}
+.gr div{background:#fff;border-radius:16px;padding:11px 10px}.gr b{display:block;font-size:16px;white-space:nowrap}.gr small{color:#60636b;font-size:13px}
+.act{background:#0071e3;color:#fff;border-radius:99px;text-align:center;padding:13px;font-weight:700}
+.row{display:flex;gap:8px;margin-top:14px}.row div{flex:1;background:#e6e7ec;border-radius:99px;text-align:center;padding:12px 4px;font-weight:600;font-size:14px;white-space:nowrap}.row .q{flex:1.5}.row .end{background:#e0241a;color:#fff}.row .q{background:#0071e3;color:#fff}
+.li{display:flex;align-items:center;gap:10px;padding:8px 0}.li+.li{border-top:1px solid #e2e3e8}.li div{flex:1}.li .av{width:34px;height:34px;font-size:14px}
+.off.av{outline-color:#9a9ca3}
+.why{display:flex;gap:5px;margin-top:14px;justify-content:space-between}.why span{background:#fff;border-radius:99px;padding:9px 0;flex:1 1 auto;text-align:center;font-weight:600;font-size:13px}.why .hit{background:#ff9500;color:#241400}
+.note{font-size:14px;color:var(--mute);margin-top:22px}
+@media(max-width:900px){.two{grid-template-columns:1fr}}
+</style>
+<section id="app"><div class="wrap two">
+ <div><h2>Your whole group in your pocket</h2>
+  <div class="tabs" role="tablist" aria-label="App screens">
+   <button role="tab" id="t0" aria-controls="phone" aria-selected="true"><strong>On a trip</strong><span><i>One bar at the bottom of the map: tap Quick stop, pick Fuel, Food, Rest or Breakdown, and everyone sees it.</i></span></button>
+   <button role="tab" id="t1" aria-controls="phone" aria-selected="false"><strong>Checking on a friend</strong><span><i>Pull up their card for distance, speed and battery, then get directions straight to them.</i></span></button>
+   <button role="tab" id="t2" aria-controls="phone" aria-selected="false"><strong>Running a group</strong><span><i>Share a QR code to bring people in. Admins can approve new members and choose who edits what.</i></span></button>
+  </div>
+  <p class="note">People and places on this page are made up. The screens are drawn from the app’s own features.</p>
+ </div>
+ <div class="ph" id="phone" role="tabpanel" aria-labelledby="t0"><div class="scr"><div class="isl"></div>
+  <svg viewBox="0 0 328 708" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+   <path d="M205-10Q180 90 225 170T190 340Q170 430 240 520T250 720H340V-10Z" fill="#a9d3f5"/>
+   <g fill="#c6dcb4"><path d="M-10 60Q60 40 90 110T40 210-10 200Z"/><path d="M-10 330Q80 320 100 400T20 500-10 480Z"/></g>
+   <g stroke="#fff" fill="none" stroke-width="7"><path d="M-10 250Q90 230 165 262M-10 130Q80 150 172 118M60-10Q50 120 95 240T70 480"/></g>
+   <path id="rt" d="M158-10C120 90 188 120 176 210S118 330 146 420 186 560 170 720" fill="none" stroke="#fff" stroke-width="13"/>
+   <path d="M158-10C120 90 188 120 176 210S118 330 146 420 186 560 170 720" fill="none" stroke="#0a84ff" stroke-width="7"/>
+   <g id="pp" font-family="Hanken Grotesk,sans-serif" font-weight="700" font-size="15" text-anchor="middle" fill="#fff"></g>
+  </svg>
+  <div class="sheet on"><div class="top"><div style="flex:1"><b>Goa, finally</b><small>To Palolem Beach, 86 km left</small></div></div>
+   <div class="why"><span class="hit">Fuel</span><span>Food</span><span>Rest</span><span>Breakdown</span></div>
+   <div class="row"><div class="q">Quick stop</div><div>Pause</div><div class="end">End</div></div></div>
+  <div class="sheet"><div class="top"><i class="av" style="background:#d6134f;font-style:normal">K</i><div><b>Kabir</b><small>Live, updated just now</small></div></div>
+   <div class="gr"><div><b>1.8 km</b><small>Away</small></div><div><b>54 km/h</b><small>Speed</small></div><div><b>72%</b><small>Battery</small></div></div>
+   <div class="act">Get directions</div><div class="row"><div>Add alert</div><div>Hide</div></div></div>
+  <div class="sheet"><div class="top"><div style="flex:1"><b>Sunday riders</b><small>3 members</small></div></div>
+   <div style="margin-top:10px"><div class="li"><i class="av" style="background:#d42a20;font-style:normal">R</i><div><b>Riya</b><br><small>Admin</small></div></div><div class="li"><i class="av" style="background:#d6134f;font-style:normal">K</i><div><b>Kabir</b><br><small>Live</small></div></div><div class="li"><i class="av off" style="background:#666a73;font-style:normal">D</i><div><b>Dev</b><br><small>Last seen 2 hours ago</small></div></div></div>
+   <div class="act" style="margin-top:12px">Share group QR code</div></div>
+ </div></div>
+</div></section>
+
+<style>
+#privacy{background:var(--sea);color:#fff;padding:clamp(80px,11vw,150px) 0}
+#privacy .lead{font-size:20px;margin-top:22px;max-width:44ch}
+.sw{background:#fff;color:var(--ink);border-radius:34px;padding:10px 24px}
+.sw label{display:flex;align-items:center;gap:14px;padding:16px 0;cursor:pointer;min-height:44px}
+.sw label+label{border-top:1px solid #e2e4e9}
+.sw div{flex:1}.sw b{display:block;font-size:18px}.sw small{font-size:15px;color:var(--mute)}
+.sw input{appearance:none;flex:none;width:58px;height:34px;margin:0;border-radius:99px;background:#c6c9d0;position:relative;cursor:pointer;transition:background .2s}
+.sw input::after{content:"";position:absolute;width:28px;height:28px;left:3px;top:3px;border-radius:50%;background:#fff;transition:transform .2s;box-shadow:0 2px 5px rgba(0,0,0,.25)}
+.sw input:checked{background:#23b34a}.sw input:checked::after{transform:translateX(24px)}
+.pr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,56px);margin-top:clamp(48px,7vw,90px)}
+.pr p{margin-top:8px}
+@media(max-width:760px){.pr{grid-template-columns:1fr}}
+</style>
+<section id="privacy"><div class="wrap">
+ <div class="two"><div><h2>You choose who sees you</h2><p class="lead">Only friends you’ve accepted and groups you’ve joined can see where you are. Hide from any of them whenever you want.</p></div>
+ <div class="sw" id="sw">
+  <label><div><b>Papa</b><small></small></div><input type="checkbox" id="s0" checked></label>
+  <label><div><b>Sunday riders</b><small></small></div><input type="checkbox" id="s1" checked></label>
+  <label><div><b>Kabir</b><small></small></div><input type="checkbox" id="s2"></label>
+ </div></div>
+ <div class="pr"><div><h3>Share for a while</h3><p>One hour, until the end of the day, or for as long as you like. Timers end by themselves.</p></div><div><h3>No secret alerts</h3><p>If someone wants to be told when you arrive somewhere, you see it, allow it or remove it.</p></div><div><h3>Your route stays yours</h3><p>The path your phone records on a trip is private to you. The group only sees where you are now.</p></div></div>
+</div></section>
+
+<style>
+#get{position:relative;background:var(--paper);padding:clamp(80px,11vw,150px) 0 0;overflow:hidden}
+#get h2{font-size:clamp(46px,10.5vw,160px)}
+#get .g{display:flex;flex-wrap:wrap;gap:24px 60px;align-items:end;justify-content:space-between;margin-top:32px}
+#get .g p{font-size:20px;max-width:38ch}
+.st{display:flex;flex-wrap:wrap;gap:12px}
+.st div{min-width:172px;background:var(--ink);color:#fff;border-radius:18px;padding:13px 24px;line-height:1.2}.st small{display:block;font-size:14px;color:#c3c7cf}.st b{font-size:20px}
+.strip{position:relative;height:clamp(130px,17vw,230px);margin-top:clamp(50px,7vw,90px);background:#17191e}
+.strip::before{content:"";position:absolute;left:0;right:0;top:50%;height:6px;margin-top:-3px;background:repeating-linear-gradient(90deg,#fff 0 60px,transparent 60px 120px)}
+.strip img{position:absolute;width:auto;height:var(--h);left:var(--l);top:var(--t);transform:translate(-50%,-50%) rotate(90deg)}
+footer{background:#17191e;color:#fff;padding:60px 0 50px}
+footer .big{font-size:clamp(60px,17vw,250px);line-height:.8;margin-top:56px}
+footer nav{display:flex;flex-wrap:wrap;gap:6px 30px}footer nav a{padding:10px 0;font-weight:600}
+details{border-top:2px solid #fff;margin-top:34px;padding-top:6px}
+summary{cursor:pointer;font-size:22px;font-weight:700;padding:14px 0}
+details ol{padding-left:22px;max-width:62ch}details li,details p{margin:8px 0;max-width:62ch}
+.todo{background:#ffc400;color:#1d1500;border-radius:6px;padding:1px 8px;font-weight:600;display:inline-block;white-space:nowrap}
+</style>
+<section id="get"><div class="wrap"><h2>Leave together, arrive together</h2>
+ <div class="g"><p>Treffo is on its way to iPhone and Android, and it’ll be free when it lands.</p><div class="st"><div><small>Coming soon to the</small><b>App Store</b></div><div><small>Coming soon to</small><b>Google Play</b></div></div></div></div>
+ <div class="strip" aria-hidden="true" id="strip"></div>
+</section>
+<footer><div class="wrap">
+ <nav aria-label="Footer"><a href="#who">Who it’s for</a><a href="#app">The app</a><a href="#privacy">Privacy</a><a href="#delete-account" id="dl">Delete account</a></nav>
+ <details id="delete-account"><summary>Delete your account</summary>
+  <ol><li>Open Treffo and go to Profile.</li><li>Tap Delete account and confirm.</li></ol>
+  <p>Your account is deleted straight away and can’t be brought back. If you’re the only admin of a group, it passes to the member who has been there longest.</p>
+  <p>Can’t open the app? Write to <span class="todo">support email to add</span> from the address on your account.</p></details>
+ <div class="big" aria-hidden="true">Treffo</div>
+</div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),mix=(a,b,t)=>a+(b-a)*t,ss=(a,b,v)=>{v=cl((v-a)/(b-a));return v*v*(3-2*v)};
+const hash=n=>{const x=Math.sin(n*127.1+311.7)*43758.5453;return x-Math.floor(x)};
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const mk=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c};
+
+/* ---------- vehicles, seen from above, drawn in metres ---------- */
+const PX=56;
+function rr(g,x,y,w,h,r,f){g.beginPath();if(g.roundRect)g.roundRect(x,y,w,h,r);else g.rect(x,y,w,h);if(f){g.fillStyle=f;g.fill()}}
+function poly(g,p,f){g.beginPath();p.forEach((a,i)=>i?g.lineTo(...a):g.moveTo(...a));g.closePath();g.fillStyle=f;g.fill()}
+function sprite(w,h,draw){const c=mk(w*PX,h*PX),g=c.getContext('2d');g.scale(PX,PX);g.translate(w/2,h/2);draw(g);c.w=w;c.h=h;return c}
+function car(col,dark,rack){return sprite(2.4,4.6,g=>{
+ for(const[x,y]of[[-1,-1.35],[.76,-1.35],[-1,1.1],[.76,1.1]])rr(g,x,y,.24,.68,.08,'#0b0c0f');
+ rr(g,-.93,-2.1,1.86,4.2,.52,dark);rr(g,-.88,-2.1,1.76,4.12,.5,col);
+ rr(g,-.6,-1.98,1.2,.9,.3,'rgba(255,255,255,.16)');
+ g.strokeStyle='rgba(0,0,0,.18)';g.lineWidth=.03;g.beginPath();g.moveTo(-.5,-1.95);g.lineTo(-.62,-.98);g.moveTo(.5,-1.95);g.lineTo(.62,-.98);g.stroke();
+ poly(g,[[-.72,-1],[.72,-1],[.6,-.42],[-.6,-.42]],'#1b2430');poly(g,[[-.6,1.3],[.6,1.3],[.7,1.68],[-.7,1.68]],'#1b2430');
+ poly(g,[[-.8,-.86],[-.68,-.36],[-.68,1.2],[-.8,1.44]],'#1b2430');poly(g,[[.8,-.86],[.68,-.36],[.68,1.2],[.8,1.44]],'#1b2430');
+ rr(g,-.62,-.4,1.24,1.66,.16,col);rr(g,-.56,-.34,.5,1.54,.14,'rgba(255,255,255,.2)');
+ poly(g,[[-.6,-.96],[-.2,-.96],[-.36,-.46],[-.55,-.46]],'rgba(255,255,255,.22)');
+ rr(g,-1.08,-.86,.2,.22,.07,dark);rr(g,.88,-.86,.2,.22,.07,dark);
+ rr(g,-.8,-2.08,.38,.2,.09,'#fff8dc');rr(g,.42,-2.08,.38,.2,.09,'#fff8dc');rr(g,-.8,1.9,.36,.12,.05,'#8d0c08');rr(g,.44,1.9,.36,.12,.05,'#8d0c08');
+ if(rack){g.fillStyle='#22252b';for(const y of[-.15,.9])g.fillRect(-.66,y,1.32,.07);rr(g,-.5,-.08,.62,.92,.08,'#7a4a24');rr(g,.16,0,.36,.76,.08,'#1f7a5a');g.fillStyle='#e9dcc0';g.fillRect(-.5,.14,.62,.06);g.fillRect(-.5,.56,.62,.06)}
+})}
+function van(){return sprite(2.7,6,g=>{
+ for(const[x,y]of[[-1.12,-1.9],[.86,-1.9],[-1.12,1.4],[.86,1.4]])rr(g,x,y,.26,.78,.08,'#0b0c0f');
+ rr(g,-1.04,-2.8,2.08,5.6,.44,'#b9bfc6');rr(g,-1,-2.8,2,5.5,.42,'#fbfbf8');
+ rr(g,-.86,-2.72,1.72,.5,.3,'#0a5fe0');poly(g,[[-.84,-2.2],[.84,-2.2],[.74,-1.62],[-.74,-1.62]],'#1b2430');poly(g,[[-.72,-2.16],[-.2,-2.16],[-.34,-1.66],[-.64,-1.66]],'rgba(255,255,255,.22)');
+ g.fillStyle='#0a5fe0';g.fillRect(-1,-1.5,.2,4);g.fillRect(.8,-1.5,.2,4);
+ rr(g,-.56,-1.2,1.12,.86,.1,'#d9dde1');rr(g,-.48,-1.12,.96,.7,.07,'#33404e');
+ rr(g,-.62,-.05,1.24,1.74,.06,'#17305f');g.strokeStyle='#4f78bd';g.lineWidth=.03;for(let i=1;i<4;i++){g.beginPath();g.moveTo(-.62+i*.31,-.05);g.lineTo(-.62+i*.31,1.69);g.stroke()}for(let i=1;i<4;i++){g.beginPath();g.moveTo(-.62,-.05+i*.435);g.lineTo(.62,-.05+i*.435);g.stroke()}
+ rr(g,-.4,1.95,.8,.46,.1,'#c9ced4');rr(g,-1.24,-2,.22,.26,.07,'#33404e');rr(g,1.02,-2,.22,.26,.07,'#33404e');rr(g,-.86,2.6,.36,.12,.05,'#c21a12');rr(g,.5,2.6,.36,.12,.05,'#c21a12')
+})}
+function bike(col,hel){return sprite(1.5,2.7,g=>{
+ rr(g,-.1,-1.22,.2,.66,.1,'#0b0c0f');rr(g,-.12,.62,.24,.66,.1,'#0b0c0f');
+ rr(g,-.2,-.86,.4,.4,.16,col);rr(g,-.13,-1,.26,.18,.08,'#fff8dc');
+ g.strokeStyle='#22252b';g.lineWidth=.08;g.lineCap='round';g.beginPath();g.moveTo(-.5,-.42);g.lineTo(-.16,-.62);g.lineTo(.16,-.62);g.lineTo(.5,-.42);g.stroke();
+ rr(g,-.22,-.5,.44,.6,.18,col);rr(g,-.18,.1,.36,.86,.14,'#22252b');rr(g,-.34,.62,.68,.42,.1,'#3a3f48');rr(g,-.1,1,.2,.1,.04,'#d8190f');
+ g.strokeStyle='#2c4a7c';g.lineWidth=.22;g.beginPath();g.moveTo(-.18,.36);g.lineTo(-.36,-.02);g.moveTo(.18,.36);g.lineTo(.36,-.02);g.stroke();
+ g.strokeStyle=hel;g.lineWidth=.19;g.beginPath();g.moveTo(-.26,.1);g.lineTo(-.5,-.36);g.moveTo(.26,.1);g.lineTo(.5,-.36);g.stroke();
+ rr(g,-.36,0,.72,.46,.2,hel);rr(g,-.24,.14,.48,.44,.12,'#1f242c');
+ g.beginPath();g.arc(0,-.06,.25,0,7);g.fillStyle='#fff';g.fill();g.beginPath();g.arc(0,-.05,.21,0,7);g.fillStyle=col;g.fill();rr(g,-.19,-.28,.38,.12,.06,'#10141b')
+})}
+function rick(){return sprite(1.9,3.4,g=>{
+ rr(g,-.1,-1.52,.2,.5,.08,'#0b0c0f');rr(g,-.78,.62,.2,.6,.07,'#0b0c0f');rr(g,.58,.62,.2,.6,.07,'#0b0c0f');
+ g.beginPath();g.moveTo(-.3,-1.32);g.quadraticCurveTo(0,-1.6,.3,-1.32);g.lineTo(.66,-.7);g.lineTo(.7,1.36);g.quadraticCurveTo(0,1.56,-.7,1.36);g.lineTo(-.66,-.7);g.closePath();g.fillStyle='#157a3c';g.fill();
+ poly(g,[[-.44,-1],[.44,-1],[.58,-.62],[-.58,-.62]],'#1b2430');
+ g.beginPath();g.moveTo(-.56,-.72);g.quadraticCurveTo(0,-.92,.56,-.72);g.lineTo(.64,1.18);g.quadraticCurveTo(0,1.32,-.64,1.18);g.closePath();g.fillStyle='#ffc400';g.fill();
+ g.strokeStyle='rgba(90,60,0,.35)';g.lineWidth=.04;for(const y of[-.3,.2,.7]){g.beginPath();g.moveTo(-.6,y);g.quadraticCurveTo(0,y-.12,.6,y);g.stroke()}
+ rr(g,-.4,-.6,.24,1.7,.1,'rgba(255,255,255,.3)');rr(g,-.9,-.74,.2,.18,.05,'#22252b');rr(g,.7,-.74,.2,.18,.05,'#22252b')
+})}
+const V={car:car('#ffc400','#b98b00',1),red:car('#ff3b30','#a81810',1),bike:bike('#ff3b30','#20262f'),pink:bike('#ff2d6b','#f2f4f7'),rick:rick(),van:van()};
+$$('img[data-v]').forEach(i=>i.src=V[{car:'car',bike:'bike',rick:'rick',van:'van'}[i.dataset.v]].toDataURL());
+$('#strip').innerHTML=[['bike',84,27],['pink',74,73],['car',58,28],['van',36,72],['rick',13,28]].map(([v,l,t])=>`<img alt="" src="${V[v].toDataURL()}" style="--h:${V[v].h*clampv()}px;--l:${l}%;--t:${t}%">`).join('');
+function clampv(){return cl(innerWidth*.031,15,38)}
+
+/* ---------- textures ---------- */
+function forest(size,m,n,seed,rmin,rmax){const c=mk(size,size),g=c.getContext('2d'),k=size/m;g.fillStyle='#0f4a35';g.fillRect(0,0,size,size);
+ const T=[];for(let i=0;i<n;i++)T.push([hash(i+seed)*m,hash(i*3.3+seed+9)*m,mix(rmin,rmax,hash(i*7.7+seed)),hash(i*1.9+seed+4)]);
+ for(const t of T)for(const ox of[-m,0,m])for(const oy of[-m,0,m]){const x=t[0]+ox,y=t[1]+oy,r=t[2];if(x<-r*2||y<-r*2||x>m+r*2||y>m+r*2)continue;tree(g,x*k,y*k,r*k,t[3])}return c}
+const G=['#166046','#1b6d4b','#227a4c','#2f8a4e','#125540','#3f9650'];
+function tree(g,x,y,r,h){g.fillStyle='rgba(3,30,28,.5)';g.beginPath();g.arc(x+r*.32,y+r*.36,r,0,7);g.fill();
+ const col=G[Math.floor(h*G.length)];
+ if(r<5){g.fillStyle=col;g.beginPath();g.arc(x,y,r,0,7);g.fill();g.fillStyle='rgba(190,240,140,.2)';g.beginPath();g.arc(x-r*.3,y-r*.3,r*.5,0,7);g.fill();return}
+ g.fillStyle=col;g.beginPath();const L=8;for(let i=0;i<L;i++){const a=i/L*6.283+h*6;g.moveTo(x,y);g.arc(x+Math.cos(a)*r*.62,y+Math.sin(a)*r*.62,r*.42,0,7)}g.arc(x,y,r*.75,0,7);g.fill();
+ g.fillStyle='rgba(185,236,130,.17)';for(let i=0;i<5;i++){const a=3.4+i*.55;g.beginPath();g.arc(x+Math.cos(a)*r*.45,y+Math.sin(a)*r*.45,r*.3,0,7);g.fill()}
+ g.fillStyle='rgba(225,255,170,.16)';g.beginPath();g.arc(x-r*.3,y-r*.34,r*.26,0,7);g.fill()}
+const FN=forest(1024,48,230,3,2,3.6),FF=forest(1024,300,5200,71,2.4,4.6);
+const TR=[0,1,2,3,4,5].map(i=>{const c=mk(150,150);tree(c.getContext('2d'),66,66,46,(i+.5)/6);return c});
+function water(sz){const c=mk(sz,sz),g=c.getContext('2d'),d=g.createImageData(sz,sz),P=6.28318/sz;
+ for(let y=0;y<sz;y++)for(let x=0;x<sz;x++){const u=x*P,v=y*P,a=u*3+1.3*Math.sin(v*2+Math.sin(u*2))+.6*Math.sin(v*5+u*3),b=v*4+1.2*Math.sin(u*3+Math.sin(v*3))+.5*Math.sin(u*7-v*2);
+  let q=1-Math.abs(Math.sin(a)*.6+Math.sin(b)*.6);q=Math.max(0,q);q=q**7;const i=(y*sz+x)*4;d.data[i]=190;d.data[i+1]=228;d.data[i+2]=255;d.data[i+3]=q*165}
+ g.putImageData(d,0,0);return c}
+const WT=water(384);
+function puff(seed){const c=mk(512,512),g=c.getContext('2d');for(let i=0;i<46;i++){const a=hash(i+seed)*6.28,d=hash(i*2.1+seed)**.8*150,x=256+Math.cos(a)*d*1.15,y=256+Math.sin(a)*d*.75,r=mix(45,95,hash(i*5+seed)),q=g.createRadialGradient(x-r*.1,y-r*.15,0,x,y,r),s=y>280?'222,230,242':'255,255,255';q.addColorStop(0,`rgba(${s},.55)`);q.addColorStop(.5,`rgba(${s},.26)`);q.addColorStop(1,`rgba(${s},0)`);g.fillStyle=q;g.fillRect(x-r,y-r,2*r,2*r)}return c}
+const CL=[puff(1),puff(20),puff(40)];
+
+/* ---------- the drive ---------- */
+const cv=$('#map'),g=cv.getContext('2d'),drive=$('#drive');let W=0,H=0,D=1,mob=false,z0=18;
+function size(){const r=cv.getBoundingClientRect();W=r.width;H=r.height;D=Math.min(devicePixelRatio||1,W>900?1.5:2);cv.width=W*D;cv.height=H*D;mob=W<=760;z0=mob?17:cl(W/46,18,32)}
+const KF=[[0,1],[.2,1],[.34,.62],[.46,.24],[.6,.1],[.74,.052],[.88,.04],[1,.028]];
+function zoom(p){for(let i=1;i<KF.length;i++)if(p<=KF[i][0]){const[a,u]=KF[i-1],[b,v]=KF[i],t=(p-a)/(b-a);return z0*Math.exp(mix(Math.log(u),Math.log(v),t*t*(3-2*t)*.5+t*.5))}return z0*KF.at(-1)[1]}
+let bend=.1;
+const RX=y=>bend*(46*Math.sin(y/170)+17*Math.sin(y/71+2)+90*Math.sin(y/610+1));
+const RAW=y=>46*Math.sin(y/170)+17*Math.sin(y/71+2)+90*Math.sin(y/610+1);
+const coast=y=>21+7*Math.sin(y/37)+4*Math.sin(y/13.7+1)+2*Math.sin(y/5.3)+70*Math.max(0,Math.sin(y/210+.6))**2+40*Math.max(0,Math.sin(y/97+3))**3;
+const crew=[{n:'R',c:'#d42a20',v:V.bike,o:0,l:1.3},{n:'K',c:'#d6134f',v:V.pink,o:5.2,l:2.8},{n:'M',c:'#8f6400',v:V.car,o:12.6,l:2},{n:'A',c:'#0a5fe0',v:V.van,o:22.5,l:2},{n:'D',c:'#157a3c',v:V.rick,o:33,l:2}];
+const FAR=[0,.1,.19,.285,.56];
+let cam={},t0=0,trav=0;
+function band(off,wob,step,ya,yb,sx,sy){g.beginPath();g.moveTo(-50,sy(ya)+60);for(let y=ya;y<=yb+step;y+=step)g.lineTo(sx(RX(y)+coast(y)+off+wob*Math.sin(y/(9+off*.3)+off+t0*.5)),sy(y));g.lineTo(-50,sy(yb)-60);g.closePath()}
+function pat(img,m,z,sx,sy,dx=0,dy=0){const p=g.createPattern(img,'repeat'),k=m*z/img.width;p.setTransform(new DOMMatrix([k,0,0,k,sx(0)%(m*z)+dx,sy(0)%(m*z)+dy]));return p}
+function roadPath(step,ya,yb,sx,sy,off=0){g.beginPath();for(let y=ya;y<=yb+step;y+=step)g.lineTo(sx(RX(y)+off),sy(y))}
+
+function draw(p){
+ const z=zoom(p),w=ss(.1,.2,p);bend=mix(.07,1,ss(.12,.42,p));
+ const ax=W*mix(mob?.78:.55,mob?.5:.5,ss(.1,.24,p)),ay=H*(mob?mix(.2,H<700?.5:.46,ss(.68,.75,p)):mix(.24,.2,ss(.2,.7,p)));
+ const cy=trav+p*620,far=ss(.38,.74,p),cx=mix(RX(cy-(H*.3)/z),mix(RX(cy),bend*90*Math.sin(cy/610+1),.6),far)+far*mix(0,mob?20:40,far);
+ const sx=x=>ax+(x-cx)*z,sy=y=>ay-(y-cy)*z,ya=cy-(H-ay)/z-6,yb=cy+ay/z+6,step=Math.max(.8,4/z);
+ g.setTransform(D,0,0,D,0,0);g.fillStyle='#eceeef';g.fillRect(0,0,W,H);
+ const road=(paper)=>{g.lineJoin='round';const rw=Math.max(8.4*z,5);
+  if(!paper){roadPath(step,ya,yb,sx,sy);g.strokeStyle='#b7a37c';g.lineWidth=rw*1.36;g.stroke();
+   if(z<6){roadPath(step,ya,yb,sx,sy);g.strokeStyle='rgba(255,255,255,'+.75*(1-ss(3,6,z))+')';g.lineWidth=rw+4;g.stroke()}}
+  roadPath(step,ya,yb,sx,sy);g.strokeStyle='#17191e';g.lineWidth=rw;g.stroke();
+  if(z>3){g.globalAlpha=ss(3,6,z);for(const o of[-3.8,3.8]){roadPath(step,ya,yb,sx,sy,o);g.strokeStyle='#e9ebee';g.lineWidth=.13*z;g.stroke()}
+   g.strokeStyle='#fff';g.lineWidth=.22*z;g.beginPath();for(let y=Math.floor(ya/8)*8;y<yb;y+=8){g.moveTo(sx(RX(y)),sy(y));g.lineTo(sx(RX(y+3.6)),sy(y+3.6))}g.stroke();g.globalAlpha=1}};
+ if(w<1)road(true);
+ if(w>0){g.save();g.beginPath();g.rect(0,H*(1-w),W,H);g.clip();
+  const q=g.createLinearGradient(0,0,W,H);q.addColorStop(0,'#0b49d6');q.addColorStop(1,'#06269a');g.fillStyle=q;g.fillRect(0,0,W,H);
+  for(const[o,wb,c]of[[150,12,'rgba(18,98,226,.45)'],[78,8,'rgba(16,118,230,.6)'],[40,5,'rgba(18,150,226,.7)'],[19,3,'rgba(40,190,214,.8)'],[8,1.5,'rgba(120,226,214,.85)']]){band(o,wb,step,ya,yb,sx,sy);g.fillStyle=c;g.fill()}
+  g.globalAlpha=.5*ss(1.2,6,z)+.12;g.fillStyle=pat(WT,34,z,sx,sy,t0*.7*z%(34*z),0);g.fillRect(0,0,W,H);
+  g.globalAlpha=.32*(1-ss(6,14,z));g.fillStyle=pat(WT,210,z,sx,sy,-t0*1.2*z%(210*z),0);g.fillRect(0,0,W,H);g.globalAlpha=1;
+  // boats
+  if(z<9)for(let i=Math.floor(ya/130);i<=yb/130;i++){const y=i*130+hash(i)*70+t0*2*(hash(i+5)-.5),x=RX(y)+coast(y)+60+hash(i+2)*170,s=Math.max(z*8,7),X=sx(x),Y=sy(y);g.strokeStyle='rgba(255,255,255,.45)';g.lineWidth=Math.max(1,s*.09);g.beginPath();g.moveTo(X,Y-s*.4);g.lineTo(X-s*.75,Y+s*2);g.moveTo(X,Y-s*.4);g.lineTo(X+s*.75,Y+s*2);g.stroke();g.beginPath();g.moveTo(X,Y-s*.7);g.quadraticCurveTo(X+s*.42,Y,X+s*.24,Y+s*.6);g.lineTo(X-s*.24,Y+s*.6);g.quadraticCurveTo(X-s*.42,Y,X,Y-s*.7);g.fillStyle=['#fff','#ffc400','#ff3b30'][Math.abs(i)%3];g.fill()}
+  // foam and beach
+  for(let k=0;k<3;k++){const f=(t0*.13+k/3)%1;band(mix(11,1,f),1.6,step,ya,yb,sx,sy);g.strokeStyle=`rgba(255,255,255,${.75*Math.sin(f*3.14)})`;g.lineWidth=Math.max(1,mix(.3,1,f)*z);g.stroke()}
+  band(1.2,.5,step,ya,yb,sx,sy);g.fillStyle='#fff';g.fill();band(0,.4,step,ya,yb,sx,sy);g.fillStyle='#cdb489';g.fill();band(-1.8,.4,step,ya,yb,sx,sy);g.fillStyle='#efdcb0';g.fill();
+  band(-8,1.4,step,ya,yb,sx,sy);g.fillStyle='#0f4a35';g.fill();
+  const nr=ss(4,9,z);if(nr<1){g.fillStyle=pat(FF,300,z,sx,sy);g.fill()}if(nr>0){g.globalAlpha=nr;g.fillStyle=pat(FN,48,z,sx,sy);g.fill();g.globalAlpha=1}
+  if(z<9){g.save();g.clip();const fa=1-ss(5,9,z);
+   for(let i=Math.floor(ya/210)-1;i<=yb/210+1;i++){const y=i*210+hash(i+30)*80,bx=RX(y)-70-hash(i+9)*160;
+    g.globalAlpha=fa;const cs=['#9cc04a','#c8c552','#6fae4c','#b5a24a'];for(let a=0;a<4;a++)for(let b=0;b<3;b++){if(hash(i*31+a*7+b)<.2)continue;g.fillStyle=cs[Math.floor(hash(i*17+a*3+b*5)*4)];const X=bx-a*30,Y=y+b*25;g.save();g.translate(sx(X),sy(Y));g.rotate(.2*(hash(i)-.5));g.fillRect(0,0,28*z,23*z);g.fillStyle='rgba(20,60,20,.16)';if(z>1)for(let s=0;s<6;s++)g.fillRect(0,(s*4+1)*z,28*z,1.3*z);g.restore()}
+    g.strokeStyle='#d9c79c';g.lineWidth=Math.max(1.2,3.4*z);g.beginPath();g.moveTo(sx(RX(y-20)),sy(y-20));g.quadraticCurveTo(sx(bx+40),sy(y-34),sx(bx-110),sy(y-12));g.stroke();
+    for(let h=0;h<16;h++){const X=bx+34-hash(i*13+h)*120,Y=y-24+(hash(i*19+h*2)-.5)*34,s=(6+hash(h+i)*5)*z;g.save();g.translate(sx(X),sy(Y));g.rotate((hash(h*3+i)-.5)*.7);g.fillStyle='rgba(3,30,28,.4)';g.fillRect(s*.12,s*.16,s,s*.75);g.fillStyle='#c9502f';g.fillRect(0,0,s,s*.38);g.fillStyle='#e8744a';g.fillRect(0,s*.37,s,s*.38);g.restore()}}
+   g.globalAlpha=1;g.restore()}
+  road(false);
+  if(z>3.2){g.globalAlpha=ss(3.2,5.5,z);const T=(x,y,r,h)=>{const s=r*z*150/46;g.drawImage(TR[Math.floor(h*6)],sx(x)-s*.44,sy(y)-s*.44,s,s)};
+   for(let i=Math.floor(yb/3.1);i>=ya/3.1-1;i--){const y=i*3.1,h=hash(i),r=1.6+h*1.5;if(![0,1,2].some(o=>{const v=Math.floor(y/210)-1+o;return Math.abs(y-(v*210+hash(v+30)*80-20))<8}))T(RX(y)-7.2-r*.75-h*1.6,y,r,hash(i+.5));if(coast(y)>19)T(RX(y)+7.2+r*.6+hash(i+7),y+1,r*.85,hash(i+3.5));if(coast(y)>25)T(RX(y)+coast(y)-9.6+h*2.4,y,r*.9,hash(i+1.5))}g.globalAlpha=1}
+  g.restore();
+  if(w<1){g.fillStyle='rgba(255,255,255,.9)';g.fillRect(0,H*(1-w)-3,W,4)}
+ }
+ // shade behind the words
+ const sh=(x0,y0,x1,y1,a)=>{if(a<=0)return;const q=g.createLinearGradient(x0,y0,x1,y1);q.addColorStop(0,`rgba(2,24,38,${a})`);q.addColorStop(.5,`rgba(2,24,38,${a*.75})`);q.addColorStop(1,'rgba(2,24,38,0)');g.fillStyle=q;g.fillRect(0,0,W,H)};
+ const e1=ss(.19,.23,p)*(1-ss(.33,.37,p)),e2=ss(.38,.46,p)*(1-ss(.68,.73,p)),e3=ss(.71,.76,p)*(1-ss(.85,.89,p));
+ if(mob){sh(0,H,0,H*.45,e1*.95);sh(0,0,0,H*.44,e3*.97)}else{sh(0,0,W*.5,0,Math.max(e1,e2,e3)*.82);sh(W,0,W*.58,0,e2*.7)}
+ // the app's blue route
+ const rt=ss(.36,.44,p);if(rt>0){const e=cy+ay/z*rt+5;roadPath(step,cy-(FAR[4]*(mob?.76:1)*H/z),e,sx,sy);g.lineCap='round';g.strokeStyle=`rgba(255,255,255,${rt})`;g.lineWidth=11;g.stroke();g.strokeStyle=`rgba(10,132,255,${rt})`;g.lineWidth=6.5;g.stroke();g.lineCap='butt'}
+ const ca=ss(.66,.76,p),cc=ss(.84,.97,p);
+ const clouds=big=>{for(let i=big?4:0;i<(big?30:4);i++){const a=big?cc:ca*.75;if(a<=0)continue;const s=Math.max(W,H*.7)*(big?mix(.5,1.25,hash(i+3)):.4)*(1+cc*.9),dir=hash(i*3.1)>.5?1:-1,X=(big?hash(i*7.3):[1.06,1.02,-.06,.42][i])*W+(big?(1-cc)*W*.9*dir:0)+Math.sin(t0*.1+i)*10,Y=(big?hash(i*11.9):[.46,.98,1.12,1.16][i])*H;g.globalAlpha=a;g.drawImage(CL[i%3],X-s/2,Y-s/2,s,s)}
+  if(big){g.globalAlpha=ss(.93,.995,p);g.fillStyle='#eceeef';g.fillRect(0,0,W,H)}g.globalAlpha=1};
+ clouds(0);
+ // people
+ const pinA=ss(.355,.395,p),spr=1-ss(.345,.385,p),sp=ss(.31,.42,p),st=ss(.7,.75,p)*(1-ss(.86,.9,p));
+ for(const pass of[0,1])for(let i=4;i>=0;i--){const c=crew[i],o=mix(c.o,Math.max(c.o,FAR[i]*(mob?.76:1)*H/z),sp),y=cy-o,a=Math.atan2(RX(y+1)-RX(y-1),2),X=sx(RX(y)+c.l*(1-sp*.6)),Y=sy(y);if(Y>H+90||Y<-90)continue;
+  if(!pass&&spr>0){const k=1.24*Math.max(z,3.2);g.save();g.globalAlpha=spr;g.translate(X,Y);g.save();g.rotate(a);g.fillStyle='rgba(0,0,0,.34)';rr(g,-c.v.w*.34*k+.28*k,-c.v.h*.42*k+.34*k,c.v.w*.72*k,c.v.h*.86*k,.4*k);g.fill();g.drawImage(c.v,-c.v.w*k/2,-c.v.h*k/2,c.v.w*k,c.v.h*k);g.restore();g.restore()}
+  if(pass&&pinA>0){const big=i==4?1+st*.35:1,R=(mob?17:20)*big,up=mix(c.v.h*.62*1.24*Math.max(z,3.2)+R+10,R+11,1-spr);const py=Y-up*pinA;
+   g.globalAlpha=pinA;const ring=i==4&&st>.5?'#ff9500':'#30d158';
+   if(!calm){const f=(t0*.55+i*.2)%1;g.beginPath();g.arc(X,Y,6+f*34,0,7);g.strokeStyle=ring;g.globalAlpha=pinA*(1-f)*.9;g.lineWidth=3;g.stroke();g.globalAlpha=pinA}
+   g.fillStyle=ring;g.beginPath();g.moveTo(X-8,py+R);g.lineTo(X+8,py+R);g.lineTo(X,py+R+12);g.fill();
+   g.beginPath();g.arc(X,py,R+5,0,7);g.fillStyle=ring;g.fill();g.beginPath();g.arc(X,py,R+2,0,7);g.fillStyle='#fff';g.fill();g.beginPath();g.arc(X,py,R-1,0,7);g.fillStyle=c.c;g.fill();
+   g.fillStyle='#fff';g.font=`700 ${R*.95}px "Hanken Grotesk",sans-serif`;g.textAlign='center';g.textBaseline='middle';g.fillText(c.n,X,py+1);
+   if(i==4&&st>0){g.globalAlpha=st;g.font='700 16px "Hanken Grotesk",sans-serif';const tx='Fuel stop',tw=g.measureText(tx).width+30,left=X>W-tw-60,bx=left?X-R-14-tw:X+R+14;rr(g,bx,py-19,tw,38,19,'#ff9500');g.fillStyle='#241400';g.fillText(tx,bx+tw/2,py+1)}
+   g.globalAlpha=1}}
+ clouds(1)
+}
+
+const scs=$$('#drive .sc');
+function words(p){for(const e of scs){const a=+(mob&&e.dataset.ma||e.dataset.a),b=+(mob&&e.dataset.mb||e.dataset.b),f=.022,o=cl((p-a)/f)*(1-cl((p-b)/f+(mob&&e.dataset.ma?1:0)));e.style.opacity=o;e.style.visibility=o<.01?'hidden':'visible';e.style.transform=e.classList.contains('hero')?`translateY(${-ss(b,b+f,p)*30}px)`:mob&&e.dataset.ma?`translateY(${(1-cl((p-a)/f))*50}px)`:''}}
+
+/* ---------- home, from the side ---------- */
+const side=$('#side'),chip=$('#chip'),home=$('#home');let SW,SH,k,gy;
+const wheel=(x,r=31)=>`<g transform="translate(${x} 0)"><circle r="${r}" cy="${-r}" fill="#101216"/><g class="wh"><circle r="${r*.56}" fill="#d5d9de"/><circle r="${r*.2}" fill="#101216"/>${[0,72,144,216,288].map(a=>`<rect x="-3" y="${-r*.52}" width="6" height="${r*.34}" fill="#7e858f" transform="rotate(${a})"/>`).join('')}</g></g>`;
+function sideDraw(){SW=side.clientWidth;SH=side.clientHeight;k=cl(Math.max(SW/1350,Math.min(SW/1000,SH/700)),.6,1.25);gy=SH-Math.max(44,SH*.1);side.setAttribute('viewBox',`0 0 ${SW} ${SH}`);
+ const tr=(x,s,c)=>`<g transform="translate(${x} 0) scale(${s})"><rect x="-6" y="-110" width="12" height="110" fill="#5a3d28"/><path d="M0-250C60-250 78-205 70-176 100-150 80-96 36-96H-36C-84-96-98-150-68-176-80-210-56-250 0-250Z" fill="${c}"/><path d="M-10-236C-50-230-62-196-52-176-80-160-76-122-50-112" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="9" stroke-linecap="round"/></g>`;
+ side.innerHTML=`<rect y="${gy}" width="${SW}" height="${SH}" fill="#17191e"/><g transform="translate(0 ${gy+(SH-gy)*.5})"><path d="M0 0H${SW}" stroke="#fff" stroke-width="5" stroke-dasharray="54 46"/></g>
+ <g transform="translate(${SW-(SW<760?200:430)*(SW<760?1:k)} ${gy}) scale(${SW<760?k*.98:k})">
+  ${tr(395,1.15,'#1b6d4b')}
+  <rect x="0" y="-236" width="330" height="236" fill="#ff5c3d"/><path d="M-34-236L165-370 364-236Z" fill="#17191e"/><rect x="246" y="-370" width="38" height="96" fill="#17191e"/>
+  <rect x="42" y="-150" width="78" height="150" fill="#0a5fe0"/><circle cx="106" cy="-72" r="5" fill="#fff"/>
+  <g id="win" fill="#33404e"><rect x="166" y="-170" width="118" height="92"/><circle cx="165" cy="-292" r="22"/><rect x="52" y="-140" width="58" height="34"/></g><path d="M225-170V-78M166-124H284" stroke="#ff5c3d" stroke-width="7"/>
+  <rect x="158" y="-78" width="134" height="13" fill="#17191e"/><rect x="22" y="-9" width="118" height="9" fill="#cfd3d8"/>
+ </g>
+ <g transform="translate(0 ${gy}) scale(${k})">${tr(SW/k*.1,.8,'#227a4c')}${SW>760?tr(SW/k*.2,.55,'#2f8a4e'):''}</g>
+ <g id="vg"><g transform="translate(-390 0)">
+  <path d="M10-30V-176Q10-200 34-200H292Q312-200 322-184L356-122 384-108Q396-102 396-86V-30Z" fill="#fbfbf8"/><path d="M10-30V-96H392Q396-94 396-86V-30Z" fill="#0a5fe0"/><path d="M10-104H372" stroke="#ffc400" stroke-width="8"/>
+  <path d="M262-184H290Q302-184 308-174L334-122H262Z" fill="#1b2430"/><path d="M276-184H288L272-130H262V-146Z" fill="#fff" opacity=".2"/><rect x="42" y="-180" width="88" height="56" rx="8" fill="#1b2430"/><rect x="146" y="-180" width="88" height="56" rx="8" fill="#1b2430"/>
+  <circle cx="290" cy="-142" r="15" fill="#9a6240"/><path d="M272-122Q290-142 308-122Z" fill="#fbfbf8"/><path d="M275-147Q290-168 305-147Z" fill="#e8eaee"/>
+  <path d="M250-196V-34M140-196V-34" stroke="#000" stroke-opacity=".15" stroke-width="3"/><rect x="222" y="-88" width="20" height="6" rx="3" fill="#fff"/><rect x="378" y="-84" width="16" height="22" rx="6" fill="#fff3c4"/><rect x="8" y="-84" width="10" height="26" fill="#ff3b30"/><rect x="4" y="-42" width="396" height="13" rx="5" fill="#2a2e36"/>
+  <path d="M50-200V-212H220V-200" fill="none" stroke="#17191e" stroke-width="6"/><rect x="66" y="-236" width="72" height="26" rx="4" fill="#ff2d6b"/><rect x="144" y="-230" width="58" height="20" rx="4" fill="#157a3c"/>
+  ${wheel(84)}${wheel(318)}</g></g>`}
+let hq=-1;
+function sideMove(q){if(Math.abs(q-hq)<.0004)return;hq=q;const e=1-(1-cl(q/.8))**1.8,vs=(SW<760?.68:1)*k,end=SW-(SW<760?228:500*k),x=mix(-20,end,e),in_=ss(.78,.86,q);
+ $('#vg').setAttribute('transform',`translate(${x} ${gy+2}) scale(${vs})`);side.querySelectorAll('.wh').forEach(w=>{w.setAttribute('transform',`translate(0 -31) rotate(${x/(31*vs)*57.3})`)});
+ $('#win').setAttribute('fill',in_>.5?'#ffd34d':'#33404e');
+ const km=4.2*(1-e);$('#hh').textContent=in_>.5?'Papa’s home':'Almost home';$('#chipt').textContent=in_>.5?'At home':km<1?Math.max(50,Math.round(km*100)*10)+' m away':km.toFixed(1)+' km away';
+ const cw=chip.offsetWidth,cx=cl(x-200*vs-cw/2,14,SW-cw-14);chip.style.transform=`translate(${cx}px,${home.firstElementChild.clientHeight-SH+gy-240*vs-72}px)`}
+
+/* ---------- loop ---------- */
+const prog=(el)=>{const r=el.getBoundingClientRect();return cl(-r.top/(r.height-innerHeight))};
+let ps=prog(drive),qs=0,last=performance.now(),seen='',ly=0;
+function frame(n){const dt=Math.min(.05,(n-last)/1000);last=n;const p=prog(drive),q=prog(home),ease=calm?1:1-Math.exp(-dt*9);ps+=(p-ps)*ease;qs+=(q-qs)*ease;if(Math.abs(p-ps)>.5)ps=p;
+ if(!calm){t0+=dt;trav+=dt*mix(7,14,ss(.2,.6,ps))}
+ const dr=drive.getBoundingClientRect();if(dr.bottom>0){draw(ps);words(ps)}
+ const hr=home.getBoundingClientRect();if(hr.top<innerHeight&&hr.bottom>0)sideMove(qs);
+ let on=dr.bottom>40&&ps>.185&&ps<.9;for(const s of['#who','#privacy','footer']){const r=$(s).getBoundingClientRect();if(r.top<40&&r.bottom>40)on=true}
+ const Y=scrollY;if(Math.abs(Y-ly)>6){$('#nav').classList.toggle('up',Y>ly&&dr.bottom<innerHeight*.6);ly=Y}
+ if(on!==seen){seen=on;$('#nav').classList.toggle('on',on)}requestAnimationFrame(frame)}
+let lw=0;function fit(){if(innerWidth===lw&&Math.abs(cv.clientHeight-H)<2)return;lw=innerWidth;size();sideDraw();hq=-1}
+addEventListener('resize',fit);fit();requestAnimationFrame(frame);
+
+/* ---------- app preview ---------- */
+const spots=[[[150,84,'R','#d42a20'],[168,176,'K','#d6134f'],[142,276,'M','#8f6400'],[140,372,'D','#157a3c',1]],[[168,190,'K','#d6134f']],[[70,120,'R','#d42a20'],[166,215,'K','#d6134f'],[84,300,'D','#666a73',2]]];
+const onRoute=y=>{const e=$('#rt');let a=0,b=e.getTotalLength();for(let i=0;i<24;i++){const m=(a+b)/2;e.getPointAtLength(m).y<y?a=m:b=m}return e.getPointAtLength(a).x};
+const tabs=$$('.tabs button'),sheets=$$('.sheet');
+function pick(i){tabs.forEach((t,j)=>{t.setAttribute('aria-selected',i===j);t.tabIndex=i===j?0:-1});sheets.forEach((s,j)=>s.classList.toggle('on',i===j));$('#phone').setAttribute('aria-labelledby','t'+i);
+ $('#pp').innerHTML=spots[i].map(([x,y,n,c,s])=>{if(s!==2)x=onRoute(y);return `<g transform="translate(${x} ${y})"><path d="M-7 18H7L0 30Z" fill="${['#30d158','#ff9500','#9a9ca3'][s||0]}"/><circle r="23" fill="${['#30d158','#ff9500','#9a9ca3'][s||0]}"/><circle r="20" fill="#fff"/><circle r="17" fill="${c}"/><text y="5">${n}</text></g>`}).join('')}
+tabs.forEach((t,i)=>{t.onclick=()=>pick(i);t.onkeydown=e=>{const d={ArrowDown:1,ArrowRight:1,ArrowUp:-1,ArrowLeft:-1}[e.key];if(d){e.preventDefault();const j=(i+d+3)%3;pick(j);tabs[j].focus()}}});pick(0);
+
+/* ---------- privacy switches ---------- */
+const lab=['Can see your location','Everyone in it can see your location','Can see your location'];
+$$('#sw input').forEach((s,i)=>{const f=()=>s.closest('label').querySelector('small').textContent=s.checked?lab[i]:'Hidden. They can’t see where you are';s.onchange=f;f()});
+const del=()=>{if(location.hash==='#delete-account')$('#delete-account').open=true};addEventListener('hashchange',del);$('#dl').onclick=()=>$('#delete-account').open=true;del();
+}
+</script>
+</body>
+</html>
